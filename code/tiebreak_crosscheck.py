@@ -1,12 +1,12 @@
-"""Independent review checks of the tie-break proof (paper, Section 4 and Appendix A).
+"""Independent cross-checks of the tie-break proof (paper, Section 4 and Appendix A).
 
 Written without reusing tiebreak_proof_check.py or tiebreak_dominance.py.
-Run: OMP_NUM_THREADS=1 nice -n 19 python3 review_tiebreak_check.py   (about 1 minute)
+Run: OMP_NUM_THREADS=1 nice -n 19 python3 tiebreak_crosscheck.py   (about 1 minute)
 
 Parts
  1. Lemma B with an abstract f: f'' and f''' are eliminated with the Gegenbauer ODE only
     (symbolic a, mu), so the identity is checked for every solution, not per degree.
- 2. The densities rebuilt from the paper-1 R^3 eigenfunction psi_nlm (radial density
+ 2. The densities rebuilt from the [Per26a] R^3 eigenfunction psi_nlm (radial density
     w r^2 R_nl^2 dr, mapped by c = (1 - r)/(1 + r)), not from the S^4 block formula.
     From these, H_l(t) = int_t^1 (F_(l+1) - F_l) exactly, compared with closed form (5),
     and positivity on [0, 1) by exact real-root counting, N <= 20.

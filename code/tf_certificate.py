@@ -14,7 +14,7 @@ rounding. Rigorous ingredients:
     by the quadratic criterion below) and B_hi such that its solution turns up (u > 0 certified). Then
     phi_lo < phi* < phi_hi and phi_lo' < phi*' < phi_hi' pointwise on the whole certified range
     (d = phi_hi - phi*: d'' = (phi_hi^1.5 - phi*^1.5)/sqrt(x) > 0 while d > 0, d(0) = 0, d'(0) > 0).
- 2. Weakening. x = |c| in [0,1], rho = (1 - x)/(1 + x) (paper 1 orientation: nucleus at c = +1, rho = r/R),
+ 2. Weakening. x = |c| in [0,1], rho = (1 - x)/(1 + x) (orientation of [Per26a]: nucleus at c = +1, rho = r/R),
     g(rho) = phi(rho/a) (1 + rho)^2 / A - 1, Kelvin-even h(x) = -(g(rho) + g(1/rho))/2 = 1 - G(rho),
     G = (1 + rho)^2 (P + Q)/(2A), P = phi(rho/a), Q = phi(1/(a rho))/rho^2. (a, A) = (0.536795, 1.012783).
     The code sign (nucleus at c = -1) never enters: h depends on |c| only.

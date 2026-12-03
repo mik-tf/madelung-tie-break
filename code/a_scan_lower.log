@@ -1,0 +1,32 @@
+2026-12-03T20:00:18Z
+command: nice -n 19 env OMP_NUM_THREADS=1 python3 a_scan.py --lower
+a4a94fd5f02027ea6180b8911b1b3c7379b472244aed9d682174644459c76d3c  a_scan.py
+41745f0685eccd24f816bf0712d651c14f59edc79486bae57b8e8fd08b63aebd  tf_accurate.py
+5291ee5993fa9321030e700daebc713ab41170bc62265c66af8ee7fd4792f2ff  tf_certificate.py
+Python 3.14.4
+versions: 2.5.5 1.18.1 1.3.0 1.14.0
+a = 0.250000  min D = -1.867915e-02 at (N,l) = (3,0)  all positive: False
+row time 0.1 s
+a = 0.300000  min D = 4.062440e-03 at (N,l) = (8,0)  all positive: True
+a = 0.275000  min D = -2.208160e-03 at (N,l) = (3,0)  all positive: False
+a = 0.287500  min D = 1.858508e-03 at (N,l) = (8,0)  all positive: True
+a = 0.281250  min D = 8.847439e-05 at (N,l) = (7,2)  all positive: True
+a = 0.278125  min D = -8.456358e-04 at (N,l) = (7,2)  all positive: False
+a = 0.279687  min D = -3.773957e-04 at (N,l) = (7,2)  all positive: False
+a = 0.280469  min D = -1.441613e-04 at (N,l) = (7,2)  all positive: False
+a = 0.280859  min D = -2.776827e-05 at (N,l) = (7,2)  all positive: False
+a = 0.281055  min D = 3.037190e-05 at (N,l) = (7,2)  all positive: True
+a = 0.280957  min D = 1.306521e-06 at (N,l) = (7,2)  all positive: True
+a = 0.280908  min D = -1.322970e-05 at (N,l) = (7,2)  all positive: False
+a = 0.280933  min D = -5.961295e-06 at (N,l) = (7,2)  all positive: False
+a = 0.280945  min D = -2.327313e-06 at (N,l) = (7,2)  all positive: False
+a = 0.280951  min D = -5.103776e-07 at (N,l) = (7,2)  all positive: False
+a = 0.280954  min D = 3.980765e-07 at (N,l) = (7,2)  all positive: True
+a = 0.280952  min D = -5.614936e-08 at (N,l) = (7,2)  all positive: False
+a = 0.280953  min D = 1.709639e-07 at (N,l) = (7,2)  all positive: True
+a = 0.280953  min D = 5.740733e-08 at (N,l) = (7,2)  all positive: True
+a = 0.280953  min D = 6.290039e-10 at (N,l) = (7,2)  all positive: True
+a = 0.280953  min D = -2.776017e-08 at (N,l) = (7,2)  all positive: False
+a = 0.280953  min D = -1.356558e-08 at (N,l) = (7,2)  all positive: False
+lower edge a = 0.280953 (bracket 0.280953 0.280953)
+exit=0

@@ -2,7 +2,7 @@
 
 Author: Michaël Perreault
 
-Version 1.1.1.
+Version 1.1.2, 2026-12-03.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24533673.svg)](https://doi.org/10.5281/zenodo.24533673)
 
@@ -33,15 +33,16 @@ It runs the quick checks and prints PASS or FAIL for each (about 5 minutes on on
 | Check | Command (from `code/`) | What it checks |
 |---|---|---|
 | T1 | `python3 tiebreak_proof_check.py` | exact identities and closed forms, N <= 30 |
-| T2 | `python3 review_tiebreak_check.py` | independent rebuild from the hydrogenic states, first-order slope |
+| T2 | `python3 tiebreak_crosscheck.py` | independent rebuild from the hydrogenic states, first-order slope |
 | T3 | `python3 tiebreak_dominance.py` | the distribution functions cross (exits 1 by design) |
 | T4 | `python3 tf_accurate.py` | Thomas-Fermi function to 60 digits |
 | T5 | `python3 h2_scalar_check.py` | Lemma D, symbolic |
 | T6 | `python3 tietz_extremal.py` | the Tietz field as an extremal |
 | T7 | `python3 a_scan.py` | dependence on the Tietz scale |
+| T7b | `nice -n 19 env OMP_NUM_THREADS=1 python3 a_scan.py --lower` | lower edge of the scale scan (log shipped: `code/a_scan_lower.log`) |
 | T8 | `python3 make_figures.py --check` | figure layout |
-| L1 to L3 | `a_scan.py --certify`, `tf_certificate.py 17 1/1000`, `tf_path_check.py` | long runs |
+| L1 to L3 | `a_scan.py --certify 0.4 0.65`, `tf_certificate.py 17 1/1000`, `tf_path_check.py` | long runs |
 
 ## Cite as
 
-Perreault, M. A first-order Madelung tie-break on the round four-sphere: Kelvin parity, convex order and the Thomas-Fermi field, version 1.1.1. https://github.com/mik-tf/madelung-tie-break (DOI: [10.5281/zenodo.24533673](https://doi.org/10.5281/zenodo.24533673) (all versions; v1.0 is [10.5281/zenodo.24533674](https://doi.org/10.5281/zenodo.24533674))). See [CITATION.cff](CITATION.cff).
+Perreault, M. A first-order Madelung tie-break on the round four-sphere: Kelvin parity, convex order and the Thomas-Fermi field, version 1.1.2. https://github.com/mik-tf/madelung-tie-break (DOI: [10.5281/zenodo.24533673](https://doi.org/10.5281/zenodo.24533673) (all versions; v1.0 is [10.5281/zenodo.24533674](https://doi.org/10.5281/zenodo.24533674))). See [CITATION.cff](CITATION.cff).

@@ -1,4 +1,4 @@
-"""P11: the H2 lemma, checked symbolically with sympy.
+"""The H2 lemma, checked symbolically with sympy.
 
 Lemma. Let psi(r) > 0 solve  -Delta_3 psi = 2 Z v(r) psi  on R^3 (v(r) = 1/r for Coulomb, v = 1/(r (1+r/R)^2)
 for the Tietz weight w = 2 v), r = |x|. Lift to R^4 by the Kustaanheimo-Stiefel map, r = |u|^2, and take the metric
@@ -110,4 +110,4 @@ rep("(6) psi^2 delta = (R/4) * stereographic S^4 metric (conformal factors agree
     sp.simplify(Ft**2 - (1 / Rp) * (Rp / 4) * stereo) == 0)
 rep("(6) Scal of psi^2 delta from Christoffel symbols = 48/R = 12/(sqrt(R)/2)^2", sp.simplify(Scal6 - 48 / Rp) == 0)
 
-print("P11 " + ("PASS" if ok else "FAIL"))
+print("H2 lemma " + ("PASS" if ok else "FAIL"))

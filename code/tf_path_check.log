@@ -1,0 +1,74 @@
+nearest Tietz field: a = 0.5367947  A = 1.0127834   (111s)
+grids built (112s)
+eps=0.0000 done (162s)
+eps=0.0250 done (235s)
+eps=0.0500 done (304s)
+eps=0.0750 done (358s)
+eps=0.1000 done (406s)
+eps=0.1250 done (455s)
+eps=0.1500 done (507s)
+eps=0.1750 done (577s)
+eps=0.2000 done (641s)
+eps=0.2250 done (708s)
+eps=0.2500 done (790s)
+eps=0.2750 done (847s)
+eps=0.3000 done (908s)
+eps=0.3250 done (993s)
+eps=0.3500 done (1061s)
+eps=0.3750 done (1160s)
+eps=0.4000 done (1244s)
+eps=0.4250 done (1302s)
+eps=0.4500 done (1364s)
+eps=0.4750 done (1441s)
+eps=0.5000 done (1519s)
+eps=0.5250 done (1579s)
+eps=0.5500 done (1633s)
+eps=0.5750 done (1713s)
+eps=0.6000 done (1777s)
+eps=0.6250 done (1860s)
+eps=0.6500 done (1925s)
+eps=0.6750 done (1990s)
+eps=0.7000 done (2044s)
+eps=0.7250 done (2090s)
+eps=0.7500 done (2135s)
+eps=0.7750 done (2183s)
+eps=0.8000 done (2231s)
+eps=0.8250 done (2295s)
+eps=0.8500 done (2365s)
+eps=0.8750 done (2465s)
+eps=0.9000 done (2537s)
+eps=0.9250 done (2590s)
+eps=0.9500 done (2634s)
+eps=0.9750 done (2703s)
+eps=1.0000 done (2782s)
+refinement points added: 27 (4884s)
+check eps=0: max |Z - N(N+1)/2| = 4.26e-08 (double precision)
+check eps=1, N=1, l=0: c0 = 2 a Z / A = 1.05926488 (expected 1.05926488)
+shooting error: max |Z(h=1/256) - Z(h=1/512)| = 1.16e-06 (relative 1.27e-08); 4th order, so error of the h=1/512 values about this/15
+smallest relative gap per group over eps in (0,1]  (gap, l vs l+1, eps):
+  N=3: 2.6268e-04  l=0  eps=0.0025
+  N=4: 2.5374e-04  l=0  eps=0.0025
+  N=5: 1.2308e-04  l=1  eps=0.0025
+  N=6: 1.4227e-04  l=1  eps=0.0025
+  N=7: 7.1537e-05  l=2  eps=0.0025
+  N=8: 8.8402e-05  l=2  eps=0.0025
+  N=9: 4.7445e-05  l=3  eps=0.0025
+  N=10: 6.0356e-05  l=3  eps=0.0025
+  N=11: 3.4236e-05  l=4  eps=0.0025
+  N=12: 4.4105e-05  l=4  eps=0.0025
+smallest overall: 3.4236e-05 at (N,l,eps) = (11, 4, 0.0025)
+eps=1 order per group (TF ordering, lowest coupling first = binds first):
+  N=1: l=0 (Z=0.99927)
+  N=2: l=0 (Z=3.14125)
+  N=3: l=1 (Z=5.88759)  l=0 (Z=6.49265)
+  N=4: l=1 (Z=10.02962)  l=0 (Z=11.05589)
+  N=5: l=2 (Z=14.64992)  l=1 (Z=15.34972)  l=0 (Z=16.83192)
+  N=6: l=2 (Z=20.79327)  l=1 (Z=21.85947)  l=0 (Z=23.82120)
+  N=7: l=3 (Z=27.29030)  l=2 (Z=28.10215)  l=1 (Z=29.56575)  l=0 (Z=32.02403)
+  N=8: l=3 (Z=35.43532)  l=2 (Z=36.58782)  l=1 (Z=38.47295)  l=0 (Z=41.44058)
+  N=9: l=4 (Z=43.80952)  l=3 (Z=44.73913)  l=2 (Z=46.25815)  l=1 (Z=48.58400)  l=0 (Z=52.07097)
+  N=10: l=4 (Z=53.95637)  l=3 (Z=55.21177)  l=2 (Z=57.11884)  l=1 (Z=59.90100)  l=0 (Z=63.91530)
+  N=11: l=5 (Z=64.20787)  l=4 (Z=65.25781)  l=3 (Z=66.86084)  l=2 (Z=69.17412)  l=1 (Z=72.42544)  l=0 (Z=76.97362)
+  N=12: l=5 (Z=76.35661)  l=4 (Z=77.72269)  l=3 (Z=79.69229)  l=2 (Z=82.42718)  l=1 (Z=86.15845)  l=0 (Z=91.24600)
+no-crossing PASS
+total time 4884s

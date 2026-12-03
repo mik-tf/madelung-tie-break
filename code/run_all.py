@@ -4,7 +4,7 @@
 Default: the quick checks (about 5 minutes on one core). Opt-in long runs:
     --certificate  tf_certificate.py 17 1/1000   (Corollary 4, N <= 17; about 4 minutes)
     --path         tf_path_check.py              (Proposition 5, N <= 12; about 12 minutes)
-    --ascan        a_scan.py --certify           (interval certificates at a = 0.40 and 0.65; about 2 minutes)
+    --ascan        a_scan.py --certify 0.4 0.65         (interval certificates at a = 0.40 and 0.65; about 2 minutes)
 Needs Python 3, numpy, scipy, sympy, mpmath, matplotlib. Exit status is nonzero if anything fails.
 """
 import os
@@ -26,7 +26,7 @@ rows = []
 rc, out = run("tiebreak_proof_check.py")
 rows.append(("T1  exact identities (G1)-(G3), Lemmas A, B, closed forms, N <= 30 (sympy)", rc == 0 and "ALL OK" in out))
 
-rc, out = run("review_tiebreak_check.py")
+rc, out = run("tiebreak_crosscheck.py")
 rows.append(("T2  independent rebuild from psi_nlm in R^3, 90 pairs; first-order slope by shooting", rc == 0 and "ALL OK" in out))
 
 rc, out = run("tiebreak_dominance.py")
@@ -40,7 +40,7 @@ rows.append(("T4  Thomas-Fermi function to 60 digits; slope B agrees with the pu
              rc == 0 and len(errs) > 0 and max(errs) < 1e-20))
 
 rc, out = run("h2_scalar_check.py")
-rows.append(("T5  Lemma D, symbolic scalar curvature in six steps (sympy)", rc == 0 and "P11 PASS" in out))
+rows.append(("T5  Lemma D, symbolic scalar curvature in six steps (sympy)", rc == 0 and "H2 lemma PASS" in out))
 
 rc, out = run("tietz_extremal.py")
 rows.append(("T6  the Tietz field as an extremal (parts a and c)", rc == 0 and "(a) PASS" in out and "(c) PASS" in out))
@@ -58,7 +58,7 @@ rows.append(("T8  figure layout check (no text overlaps text, lines, arrows, pat
              rc == 0 and out.count(": PASS") >= 6))
 
 if "--ascan" in flags:
-    rc, out = run("a_scan.py", "--certify")
+    rc, out = run("a_scan.py", "--certify", "0.4", "0.65")
     rows.append(("L1  a_scan.py --certify: certificates at a = 0.40 and a = 0.65",
                  rc == 0 and len(re.findall(r"all LB > 0: True", out)) == 2))
 if "--certificate" in flags:
@@ -66,7 +66,7 @@ if "--certificate" in flags:
     rows.append(("L2  Corollary 4: interval certificate for every group N <= 17", rc == 0 and "VERDICT: PASS" in out))
 if "--path" in flags:
     rc, out = run("tf_path_check.py")
-    rows.append(("L3  Proposition 5: no level crossing along the path, N <= 12", rc == 0 and "P8 PASS" in out))
+    rows.append(("L3  Proposition 5: no level crossing along the path, N <= 12", rc == 0 and "no-crossing PASS" in out))
 
 width = max(len(r[0]) for r in rows)
 print()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""P12: does the sign of D_(N,l) (Corollary 4) depend on the Tietz scale a?
+"""Scale scan: does the sign of D_(N,l) (Corollary 4) depend on the Tietz scale a?
 
 Pass line fixed before the run: for a in {0.40, 0.45, 0.50, 0.536795, 0.60, 0.65, 0.70} and (pi/8)^(2/3),
 every D_(N,l) estimate is positive for every consecutive pair l, l+1 in every group 3 <= N <= 8.
@@ -10,6 +10,7 @@ Estimate: D = 2 int_0^1 h (p_l - p_(l+1)) dx, h = 1 - G(rho), G = (1+rho)^2 (P+Q
 Q = phi(1/(a rho))/rho^2, rho = (1-x)/(1+x), exact rational densities (tf_certificate.densities), phi from
 tf_accurate (double). A is fixed at 1.012783: it multiplies G by a constant, so D scales by a positive factor.
 Run: nice -n 19 env OMP_NUM_THREADS=1 python3 a_scan.py [--certify]
+Lower edge: python3 a_scan.py --lower   (bisects a in [0.25, 0.30], 20 steps, same row() pass rule; checks 0.25 fails and 0.30 passes first)
 """
 import os, sys, math, time
 import numpy as np
@@ -56,7 +57,35 @@ def row(a, prs):
     return m, all(t[2] > 0 for t in r)
 
 
+def lower():
+    prs = pairs()
+    lo, hi = 0.25, 0.30   # lo must fail, hi must pass (same row() rule as the grid)
+    t0 = time.time()
+    res = {}
+    for a in (lo, hi):
+        res[a] = row(a, prs)
+        m, ok = res[a]
+        print(f"a = {a:.6f}  min D = {m[2]:.6e} at (N,l) = ({m[0]},{m[1]})  all positive: {ok}", flush=True)
+        if a == lo:
+            print(f"row time {time.time() - t0:.1f} s", flush=True)
+    if res[lo][1] or not res[hi][1]:
+        print(f"lower: bracket not valid (need {lo} to fail and {hi} to pass); stopped, no edge reported")
+        return
+    bad, good = lo, hi
+    for _ in range(20):
+        mid = (good + bad) / 2
+        m, ok = row(mid, prs)
+        print(f"a = {mid:.6f}  min D = {m[2]:.6e} at (N,l) = ({m[0]},{m[1]})  all positive: {ok}", flush=True)
+        if ok:
+            good = mid
+        else:
+            bad = mid
+    print(f"lower edge a = {good:.6f} (bracket {bad:.6f} {good:.6f})")
+
+
 def main():
+    if '--lower' in sys.argv:
+        return lower()
     prs = pairs()
     grid = [0.40, 0.45, 0.50, 0.536795, (math.pi / 8) ** (2 / 3), 0.60, 0.65, 0.70]
     rows = {}

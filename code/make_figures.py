@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figures of paper 2 (the convex-order tie-break): fig1..fig6 as PDF and PNG (200 dpi) in out/.
+"""Figures of this paper (the convex-order tie-break): fig1..fig6 as PDF and PNG (200 dpi) in out/.
 
 Figure to data:
   fig1  exact block densities p_(2l) of |c|, N = 5                        (polynomials, as tiebreak_proof_check.py)
@@ -7,8 +7,8 @@ Figure to data:
   fig3  Q_j = f'^2 - gamma f f'' and the zeros of f                        (polynomials, as tiebreak_proof_check.py)
   fig4  h_TF and h_TF'' near the poles                                     (tf_accurate.py, formulas of tf_certificate.py)
   fig5  Z_(N,l)(eps)/Z_N along the path, N = 3..8                          (tf_path_check.py via w3_cache.py -> w3_path.npz)
-  fig6  Scal_TF/Scal_round against c, paper 1 sign                               (zero-energy state of the TF weight, tf_accurate.py)
-Orientation: the figures use paper 1's c = (R - r)/(R + r), nucleus at c = +1 (the check scripts use the opposite sign).
+  fig6  Scal_TF/Scal_round against c, sign of [Per26a]                               (zero-energy state of the TF weight, tf_accurate.py)
+Orientation: the figures use the c = (R - r)/(R + r) of [Per26a], nucleus at c = +1 (the check scripts use the opposite sign).
 Run (about 1 minute, w3_path.npz present; w3_cache.py makes it in about 10 minutes):
     OMP_NUM_THREADS=1 nice -n 19 python3 make_figures.py
 Every figure goes through check_layout (no text over text, over a line, arrow, marker or patch outline, or off the
@@ -395,7 +395,7 @@ C0 = 1.05926488      # threshold coupling of the TF weight, N = 1, l = 0 (tf_pat
 
 def ratio_curve():
     """Scal_TF/Scal_round = (c0/2) phi(s) / (a psi(s)^2), psi = u/s, u'' = -c0 phi(s) u / s, u(0) = 0, psi(0) = 1,
-    c = (1 - r)/(1 + r) (paper 1 sign), r = a s."""
+    c = (1 - r)/(1 + r) (sign of [Per26a]), r = a s."""
     from scipy.integrate import solve_ivp
     T = tf()
     s0 = 1e-7
