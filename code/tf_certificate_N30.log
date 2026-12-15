@@ -1,6 +1,6 @@
-sandwich: B_lo = B* - 1e-35 hits_zero at t = 376.7; B_hi = B* + 1e-35 turns_up at t = 411.7  (certified range x <= 1.419e+05); 36s
+sandwich: B_lo = B* - 1e-35 hits_zero at t = 376.7; B_hi = B* + 1e-35 turns_up at t = 411.7  (certified range x <= 1.419e+05)
 pieces where h1 > 0 is NOT certified by the h1 enclosure: 21 of 695 x in [0.0000, 0.1823]
-u0 = 1/1000: 695 pieces, h' > 0 certified on [0, 1-u0]: False, smallest lower bound of h' on a piece = -0.0134892; pole range of h: [0.50031, 0.507041]  (770s)
+u0 = 1/1000: 695 pieces, h' > 0 certified on [0, 1-u0]: False, smallest lower bound of h' on a piece = -0.0134892; pole range of h: [0.50031, 0.507041]
 N  l  LB(D)=quadrature+pole  [by-parts cross-check lo, hi]  [quadrature lo, hi]  N^2 D(est)  N^2 LB  overlap  PASS
  3  0        0.1051  [0.104173, 0.106012]  [0.105089, 0.10509]  0.945898  0.945896  True  PASS
  4  0      0.101503  [0.100793, 0.102174]  [0.101481, 0.101481]  1.62406  1.62405  True  PASS
@@ -213,4 +213,4 @@ N  l  LB(D)=quadrature+pole  [by-parts cross-check lo, hi]  [quadrature lo, hi] 
 30 12      -3.90259  [-1.15842e+6, 1.15842e+6]  [-3.90259, 3.91411]  5.18538  -3512.33  True  FAIL
 30 13     -0.082491  [-27915.9, 27915.9]  [-0.082491, 0.0901965]  3.46745  -74.2419  True  FAIL
 smallest certified lower bound of D: -2.20162e+7  smallest LB / D(est): -2.87168e+9
-VERDICT: FAIL  total 808s
+VERDICT: FAIL

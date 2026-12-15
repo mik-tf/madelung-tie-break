@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MadelungLean.lemmaB",
+    "MadelungLean.laguerre",
+    "MadelungLean.Ct_D_rec",
+    "MadelungLean.D_pos",
+    "MadelungLean.H_pos",
+    "MadelungLean.splineGap_pos",
+    "MadelungLean.slope_lt",
+    "MadelungLean.crossing",
+    "MadelungLean.chain"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

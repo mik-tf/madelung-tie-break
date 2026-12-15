@@ -1,0 +1,24 @@
+LEANCHECKER_START 2026-12-12T21:19:45Z
+LEANCHECKER_COMMAND lake env leanchecker MadelungLean
+  wall 2.87 s, max rss 1124944 kB
+LEANCHECKER_MODULE MadelungLean RC=0
+LEANCHECKER_COMMAND lake env leanchecker MadelungLean.Axioms
+  wall 0.99 s, max rss 448152 kB
+LEANCHECKER_MODULE MadelungLean.Axioms RC=0
+LEANCHECKER_COMMAND lake env leanchecker MadelungLean.Basic
+  wall 1.01 s, max rss 449272 kB
+LEANCHECKER_MODULE MadelungLean.Basic RC=0
+LEANCHECKER_COMMAND lake env leanchecker MadelungLean.DiffAlg
+  wall 1.48 s, max rss 476452 kB
+LEANCHECKER_MODULE MadelungLean.DiffAlg RC=0
+LEANCHECKER_COMMAND lake env leanchecker MadelungLean.Gegenbauer
+  wall 1.06 s, max rss 455704 kB
+LEANCHECKER_MODULE MadelungLean.Gegenbauer RC=0
+LEANCHECKER_COMMAND lake env leanchecker MadelungLean.Laguerre
+  wall 1.22 s, max rss 456076 kB
+LEANCHECKER_MODULE MadelungLean.Laguerre RC=0
+LEANCHECKER_COMMAND lake env leanchecker MadelungLean.Order
+  wall 1.16 s, max rss 451912 kB
+LEANCHECKER_MODULE MadelungLean.Order RC=0
+LEANCHECKER_RC=0
+LEANCHECKER_END 2026-12-12T21:19:55Z

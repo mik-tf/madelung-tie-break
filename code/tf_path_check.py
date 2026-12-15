@@ -42,7 +42,8 @@ def ints(a):
     return ff - 2 * A * pp + A * A * tt, A
 res = minimize(lambda p: ints(p[0])[0], [0.5367], method="Nelder-Mead", options=dict(xatol=1e-10, fatol=1e-18))
 a = float(res.x[0]); A = ints(a)[1]
-print(f"nearest Tietz field: a = {a:.7f}  A = {A:.7f}   ({time.time()-t0:.0f}s)", flush=True)
+print(f"nearest Tietz field: a = {a:.7f}  A = {A:.7f}", flush=True)
+print(f"tietz time {time.time()-t0:.0f}s", file=sys.stderr, flush=True)
 
 class Grid:
     def __init__(self, h, X=XD):
@@ -111,7 +112,8 @@ def roots(l, eps, G, guess, width):
     return 0.5 * (lo + hi)
 
 G1 = Grid(1 / 256); G2 = Grid(1 / 512)
-print(f"grids built ({time.time()-t0:.0f}s)", flush=True)
+print("grids built", flush=True)
+print(f"grids time {time.time()-t0:.0f}s", file=sys.stderr, flush=True)
 
 LS = range(0, (NMAX - 1) // 2 + 1)            # l = 0..5
 # root labelling: Z_(N,l), N = 2l+1+j, j = 0 .. NMAX-2l-1
@@ -137,7 +139,8 @@ prev = None
 for e in epsgrid:
     # continuation: warm start from the previous eps (eps = 0 exact values)
     Zs[e] = compute(e, prev); prev = Zs[e]
-    print(f"eps={e:.4f} done ({time.time()-t0:.0f}s)", flush=True)
+    print(f"eps={e:.4f} done", flush=True)
+    print(f"eps={e:.4f} time {time.time()-t0:.0f}s", file=sys.stderr, flush=True)
 
 def gaps(zd):
     g = {}
@@ -158,7 +161,8 @@ def refine():
         Zs[e] = compute(e, Zs[near])
     return len(new)
 nref = refine()
-print(f"refinement points added: {nref} ({time.time()-t0:.0f}s)")
+print(f"refinement points added: {nref}")
+print(f"refinement time {time.time()-t0:.0f}s", file=sys.stderr, flush=True)
 
 # ---- checks
 z0 = Zs[0.0]
@@ -193,4 +197,4 @@ if fail is None:
     print("no-crossing PASS")
 else:
     print(f"no-crossing FAIL: first (N, l, eps) = ({fail[0]}, {fail[1]}, {fail[2]:.4f}), relative gap {fail[3]:.3e}")
-print(f"total time {time.time()-t0:.0f}s")
+print(f"total time {time.time()-t0:.0f}s", file=sys.stderr, flush=True)

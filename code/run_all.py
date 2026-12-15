@@ -2,8 +2,8 @@
 """Run the checks of the paper and print PASS/FAIL per check. Run from the repository root:
     OMP_NUM_THREADS=1 nice -n 19 python3 code/run_all.py [--certificate] [--path] [--ascan]
 Default: the quick checks (about 5 minutes on one core). Opt-in long runs:
-    --certificate  tf_certificate.py 17 1/1000   (Corollary 4, N <= 17; about 4 minutes)
-    --path         tf_path_check.py              (Proposition 5, N <= 12; about 12 minutes)
+    --certificate  tf_certificate.py 17 1/1000   (Corollary 4, N <= 17; about 15 minutes)
+    --path         tf_path_check.py              (Proposition 5, N <= 12; about 60 minutes)
     --ascan        a_scan.py --certify 0.4 0.65         (interval certificates at a = 0.40 and 0.65; about 2 minutes)
 Needs Python 3, numpy, scipy, sympy, mpmath, matplotlib. Exit status is nonzero if anything fails.
 """

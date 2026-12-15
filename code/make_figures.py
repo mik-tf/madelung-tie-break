@@ -245,7 +245,7 @@ def fig2():
         _, p0 = block(k, 2 * l); _, p1 = block(k, 2 * l + 2)
         dF = cdf_poly(p1)(t) - cdf_poly(p0)(t)
         a1.plot(t, dF, color=LCOL[l], lw=2.0, label=rf"$l={l}$")
-        a1.fill_between(t, dF, 0, where=dF < 0, color="#d62728", alpha=0.55, lw=0)
+        a1.fill_between(t, dF, 0, where=dF < 0, color=LCOL[l], alpha=0.25, lw=0)
         a2.plot(t, H_poly(p0, p1)(t), color=LCOL[l], lw=2.0, label=rf"$l={l}$")
     a1.axhline(0, color=GREY, lw=0.9)
     a2.axhline(0, color=GREY, lw=0.9)
@@ -263,7 +263,7 @@ def fig2():
         dF = cdf_poly(p1)(t) - cdf_poly(p0)(t)
         mk = (t <= 0.4) & (dF <= 0.0095)
         a3.plot(t[mk], dF[mk], color=LCOL[l], lw=2.0)
-        a3.fill_between(t, dF, 0, where=dF < 0, color="#d62728", alpha=0.55, lw=0)
+        a3.fill_between(t, dF, 0, where=dF < 0, color=LCOL[l], alpha=0.25, lw=0)
     a3.axhline(0, color=GREY, lw=0.9)
     a3.set_xlim(0, 0.4); a3.set_ylim(-0.02, 0.01)
     a3.set_xlabel(r"$t$"); a3.set_ylabel(r"$F_{l+1}-F_l$")
@@ -294,10 +294,12 @@ def fig3():
     lo, hi = ax.get_ylim()
     ax.set_ylim(lo / 6, hi)
     lo = ax.get_ylim()[0]
-    for (f, col) in data:
+    # one row of zero markers per block, so that coincident zeros (c=0 for j=1 and j=2) stay visible
+    for i, (f, col) in enumerate(data):
         zr = np.sort(f.roots().real)
         zr = zr[(zr >= 0) & (zr <= 1)]
-        ax.plot(zr, np.full(len(zr), lo * 1.5), "o", color=col, ms=4.5, mfc="white", mew=1.4, ls="none")
+        ax.plot(zr, np.full(len(zr), lo * 1.5 * 1.7 ** i), "o", color=col, ms=4.5, mfc="white", mew=1.4,
+                ls="none", clip_on=False, zorder=5)
     ax.set_xlabel(r"$|c|$")
     ax.set_ylabel(r"$Q_j(c)\,/\,Q_j(0)$")
     ax.legend(loc="upper left", frameon=False, bbox_to_anchor=(0.0, 1.0))

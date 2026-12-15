@@ -2,7 +2,7 @@
 
 Author: Michaël Perreault
 
-Version 1.1.2, 2026-12-03.
+Version 1.2.0, 2026-12-15.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24533673.svg)](https://doi.org/10.5281/zenodo.24533673)
 
@@ -43,6 +43,21 @@ It runs the quick checks and prints PASS or FAIL for each (about 5 minutes on on
 | T8 | `python3 make_figures.py --check` | figure layout |
 | L1 to L3 | `a_scan.py --certify 0.4 0.65`, `tf_certificate.py 17 1/1000`, `tf_path_check.py` | long runs |
 
+## Machine-checked Lean 4 verification
+
+The directory `lean/` holds a Lean 4 development (Lean v4.36.0, core library only, no Mathlib) of the exact algebra behind the proofs. No `sorry`, no `native_decide`; only the standard axioms; the compiled modules pass `leanchecker`.
+
+- `lemmaB` (Lemma B, scaled form) and `Ct_D_rec` (differentiated Gegenbauer recurrence), over an abstract derivation.
+- `laguerre` (Lemma C): `C'^2 - gamma C C'' > 0` for simple real zeros and `0 < gamma <= 1`.
+- `D_pos`, `H_pos` (positivity steps of Theorems 1 and 2), `splineGap_nonneg`, `splineGap_pos`, `slope_lt`, `crossing` and `chain` (first-order crossing and the full order).
+- Assumed as named hypotheses: the Gegenbauer equation and its derivative, simple real zeros, positive prefactors. Not formalized: the Tonelli step, Hellmann-Feynman and Kato analyticity, the interval certificate of Corollary 4, Proposition 5 and Lemma D.
+
+```
+cd lean && lake build MadelungLean MadelungLean.Axioms
+```
+
+See `lean/README.md`. The Lean development changes no theorem, constant or threshold.
+
 ## Cite as
 
-Perreault, M. A first-order Madelung tie-break on the round four-sphere: Kelvin parity, convex order and the Thomas-Fermi field, version 1.1.2. https://github.com/mik-tf/madelung-tie-break (DOI: [10.5281/zenodo.24533673](https://doi.org/10.5281/zenodo.24533673) (all versions; v1.0 is [10.5281/zenodo.24533674](https://doi.org/10.5281/zenodo.24533674))). See [CITATION.cff](CITATION.cff).
+Perreault, M. A first-order Madelung tie-break on the round four-sphere: Kelvin parity, convex order and the Thomas-Fermi field, version 1.2.0. https://github.com/mik-tf/madelung-tie-break (DOI: [10.5281/zenodo.24533673](https://doi.org/10.5281/zenodo.24533673) (all versions; v1.0 is [10.5281/zenodo.24533674](https://doi.org/10.5281/zenodo.24533674))). See [CITATION.cff](CITATION.cff).

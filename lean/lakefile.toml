@@ -1,0 +1,5 @@
+name = "MadelungLean"
+defaultTargets = ["MadelungLean"]
+
+[[lean_lib]]
+name = "MadelungLean"

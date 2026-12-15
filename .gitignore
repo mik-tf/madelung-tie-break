@@ -6,3 +6,4 @@ out/
 *.out.tex
 *.toc
 *.tex
+!lean/evidence/*.log

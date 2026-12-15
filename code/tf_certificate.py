@@ -416,7 +416,8 @@ def main():
     t0 = time.time()
     sl, sh = certify_sandwich(0)
     print(f"sandwich: B_lo = B* - 1e-35 {sl.result} at t = {sl.tend:.1f}; B_hi = B* + 1e-35 {sh.result} at t = {sh.tend:.1f}"
-          f"  (certified range x <= {min(sl.tend, sh.tend) ** 2:.3e}); {time.time() - t0:.0f}s", flush=True)
+          f"  (certified range x <= {min(sl.tend, sh.tend) ** 2:.3e})", flush=True)
+    print(f"sandwich time {time.time() - t0:.0f}s", file=sys.stderr, flush=True)
     W = Weak(sl, sh)
     groups = [(N, densities(N)) for N in range(3, NMAX + 1)]
     t1 = time.time()
@@ -424,7 +425,8 @@ def main():
     bm = r['badmono']
     print('pieces where h1 > 0 is NOT certified by the h1 enclosure:', len(bm), 'of', r['pieces'], ('x in [%.4f, %.4f]' % (min(b[0] for b in bm), max(b[1] for b in bm))) if bm else '')
     print(f"u0 = {u0s}: {r['pieces']} pieces, h' > 0 certified on [0, 1-u0]: {r['convex_ok']}, smallest lower bound of h' on a piece = {mp.nstr(r['worst_hpp'], 6)}; "
-          f"pole range of h: [{mp.nstr(lo(r['h0']) - up(r['w']), 6)}, {mp.nstr(up(r['h0']) + up(r['w']), 6)}]  ({time.time() - t1:.0f}s)")
+          f"pole range of h: [{mp.nstr(lo(r['h0']) - up(r['w']), 6)}, {mp.nstr(up(r['h0']) + up(r['w']), 6)}]")
+    print(f"certify time {time.time() - t1:.0f}s", file=sys.stderr, flush=True)
     allpass = True  # pass line: every certified lower bound of D positive; monotonicity reported separately
     minLB = None; minrel = None
     print("N  l  LB(D)=quadrature+pole  [by-parts cross-check lo, hi]  [quadrature lo, hi]  N^2 D(est)  N^2 LB  overlap  PASS")
@@ -441,7 +443,8 @@ def main():
         print(f"{e['N']:2d} {e['l']:2d}  {mp.nstr(LB, 6):>12}  [{mp.nstr(e['main'][0], 6)}, {mp.nstr(e['main'][1], 6)}]  "
               f"[{mp.nstr(e['cross'][0], 6)}, {mp.nstr(e['cross'][1], 6)}]  {mp.nstr(e['N'] ** 2 * mid, 6)}  {mp.nstr(e['N'] ** 2 * LB, 6)}  {agree}  {'PASS' if okk else 'FAIL'}")
     print("smallest certified lower bound of D:", mp.nstr(minLB, 6), " smallest LB / D(est):", mp.nstr(minrel, 6))
-    print("VERDICT:", "PASS" if allpass else "FAIL", f" total {time.time() - t0:.0f}s")
+    print("VERDICT:", "PASS" if allpass else "FAIL")
+    print(f"total time {time.time() - t0:.0f}s", file=sys.stderr, flush=True)
 
 
 if __name__ == '__main__':
