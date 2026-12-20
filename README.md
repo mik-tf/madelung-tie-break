@@ -1,8 +1,8 @@
 # A first-order Madelung tie-break on the round four-sphere: Kelvin parity, convex order and the Thomas-Fermi field
 
-Author: Michaël Perreault
+Author: Michaël Perreault (Independent researcher, ORCID https://orcid.org/0009-0003-0017-7658)
 
-Version 1.2.0, 2026-12-15.
+Version 1.3, 2026-12-20.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24533673.svg)](https://doi.org/10.5281/zenodo.24533673)
 
@@ -60,4 +60,4 @@ See `lean/README.md`. The Lean development changes no theorem, constant or thres
 
 ## Cite as
 
-Perreault, M. A first-order Madelung tie-break on the round four-sphere: Kelvin parity, convex order and the Thomas-Fermi field, version 1.2.0. https://github.com/mik-tf/madelung-tie-break (DOI: [10.5281/zenodo.24533673](https://doi.org/10.5281/zenodo.24533673) (all versions; v1.0 is [10.5281/zenodo.24533674](https://doi.org/10.5281/zenodo.24533674))). See [CITATION.cff](CITATION.cff).
+Perreault, M. A first-order Madelung tie-break on the round four-sphere: Kelvin parity, convex order and the Thomas-Fermi field, version 1.3. https://github.com/mik-tf/madelung-tie-break (DOI: [10.5281/zenodo.24533673](https://doi.org/10.5281/zenodo.24533673) (all versions; v1.0 is [10.5281/zenodo.24533674](https://doi.org/10.5281/zenodo.24533674))). See [CITATION.cff](CITATION.cff).

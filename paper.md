@@ -2,7 +2,7 @@
 title: "A first-order Madelung tie-break on the round four-sphere: Kelvin parity, convex order and the Thomas-Fermi field"
 description: "In the Demkov-Ostrovsky model of the Madelung rule, we prove that within each group of levels with equal n+l, the angular distributions for consecutive l are in strict increasing convex order, so a small perturbation puts the lower n first at first order. For the Thomas-Fermi field, a direct interval computation certifies this first-order splitting up to n+l = 17."
 author: "Michaël Perreault"
-date: "2026-12-15"
+date: "2026-12-20"
 format: "article"
 toc: false
 header_footer_policy: "all"
@@ -12,11 +12,13 @@ date_footer: "YYYY-MM-DD"
 header_title: "A first-order Madelung tie-break on the round four-sphere"
 ---
 
-**Abstract.** In the Demkov-Ostrovsky model of the Madelung rule, the one-electron levels with equal $N=n+l$ are degenerate at zero energy, and our earlier paper [Per26a] showed that the model is the circle-invariant conformal Laplacian of the round four-sphere. The rule's second part, lower $n$ first within a group, is not explained by the model. We prove that within every group the laws of $|\cos\theta|$ ($\theta$ the polar angle) for consecutive $l$ are in strict increasing convex order, with an explicit closed form from Gegenbauer polynomials and the Laguerre inequality (Theorems 1 and 2). It is not first-order dominance: the distribution functions cross. Hence a perturbation of the Tietz field that depends on $r$ alone, with Kelvin-even weakening increasing and convex in $|\cos\theta|$, splits every group lower $n$ first at first order (Theorem 3, valid near the Tietz field). For the Thomas-Fermi field, whose weakening is not convex at the poles, Theorem 3 is not applied: a direct interval computation of the first-order slopes certifies the splitting in every group with $N\le17$, relative to its nearest Tietz field (one fitted scale, robust by estimate for $0.40\le a\le0.65$ at $N\le8$; Corollary 4). A numerical shooting check on 68 values of the path from the Tietz to the Thomas-Fermi field finds no level crossing inside a group for $N\le12$ (Proposition 5); at the Thomas-Fermi end the groups 11 and 12 already overlap, so only the order inside a group is claimed. We do not derive real atoms, the spin factor, or the order between groups. The exact algebra behind Lemmas B and C and Theorems 1 and 2 is also checked in Lean 4.
+Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
+
+**Abstract.** In the Demkov-Ostrovsky model of the Madelung rule, one-electron levels with equal $N=n+l$ are degenerate at zero energy, and our earlier paper [Per26a] identified this model with the circle-invariant conformal Laplacian of the round four-sphere. The second part of the rule, lower $n$ first within a group, is not determined by the unperturbed model. We prove that within every group the laws of $|\cos\theta|$ ($\theta$ the polar angle) for consecutive $l$ are in strict increasing convex order, with an explicit closed form from Gegenbauer polynomials and the Laguerre inequality that extends to general Gegenbauer weights with $\lambda>\tfrac12$ (Theorems 1 and 2). This is not first-order stochastic dominance: the distribution functions cross. Consequently, any radial perturbation of the Tietz field whose Kelvin-even weakening is increasing and convex in $|\cos\theta|$ splits every group lower $n$ first at first order on an unquantified $N$-dependent window $\epsilon_N$ near the Tietz field (Theorem 3). For the Thomas-Fermi field, whose weakening is not convex near the poles, Theorem 3 does not apply directly; instead, an interval computation of the first-order slopes certifies the splitting in every group with $N\le17$ at one fitted Tietz scale (robust by estimate for $0.40\le a\le0.65$ at $N\le8$; Corollary 4). A non-perturbative double-precision shooting check on 68 grid values along the path from the Tietz field to the Thomas-Fermi field finds no in-group level crossing for $N\le12$ (Proposition 5); at the Thomas-Fermi end groups 11 and 12 already overlap, so only the in-group order is addressed. We do not derive real atoms, the spin factor, or the order between groups. A companion Lean 4 development verifies the exact polynomial algebra behind Lemmas B and C and Theorems 1 and 2 over an abstract ordered field.
 
 **Keywords.** Madelung rule; Demkov-Ostrovsky model; Gegenbauer polynomials; convex order; Thomas-Fermi equation; interval arithmetic.
 
-*Version 1.2.0, 2026-12-15. Concept DOI: https://doi.org/10.5281/zenodo.24533673.*
+*Version 1.3, 2026-12-20. Concept DOI: https://doi.org/10.5281/zenodo.24533673.*
 
 ```{=latex}
 \begingroup\small
@@ -26,6 +28,7 @@ This work is licensed under the Creative Commons Attribution 4.0 International L
 
 ```{=latex}
 \newtheorem{proposition}{Proposition}
+\floatplacement{figure}{H}
 ```
 
 # Introduction {#sec.intro}
@@ -40,7 +43,7 @@ In words: within this one-electron model, a field weaker than the Tietz field ne
 
 We do not claim to derive real atoms, the spin factor, or the order between groups. The window $\epsilon_N$ of Theorem 3 depends on $N$, and no lower bound for it is proved; first order alone does not reach the Thomas-Fermi field, which is why Proposition 5 is a separate, numerical statement.
 
-Credit. The closest rigorous results we know are those of Baumgartner, Grosse and Martin [BGM84, BGM85] and Baumgartner [Bau86]: for $-\Delta+V$ a sign condition on $\Delta V$ orders the energy levels with equal Coulomb principal number by $l$, non-perturbatively, and [Bau86] gives a perturbative bound for small coupling (as described in [GRMRS]; we did not read [Bau86], and we read only the abstracts of [BGM84, BGM85]). Their order is a different one, inside a hydrogen multiplet, not the order inside an $n+l$ group. Theorem 3 is a statement of the same kind for a different degeneracy: zero-energy coupling constants in the Demkov-Ostrovsky group $n+l=N$, when the Kelvin-even weakening $h$ is increasing and convex in $|\cos\theta|$. [BGM85] treats more general degeneracies ($l+\alpha$) and the level order in atomic physics, and may contain related statements. Belokolos [Bel17, Remark 1] states that the second part of the rule follows from the oscillation theorem, without an argument. Liverts and Nevo Dinur [LND12] study $-\beta e^{-r}r^{\gamma}$ near its critical couplings and find that the order by $l$ of bound-state energies with the same principal number $N$ depends on $\gamma$ (abstract only); this is related work on level order, and it does not treat the Thomas-Fermi field or the $n+l$ grouping. Goudsmit and Richards [GR] argue the second part of the rule by a gradual transition between the Thomas-Fermi limit and the hydrogenic limit; that is the qualitative form of our statement, without perturbation theory or a theorem. Negadi and Kibler [NK92] (a $q$-deformation) reproduce the order with a fitted parameter and prove no ordering. Novaro and Wolf [NW71] are described in the citing literature as using an $l(l+1)$ term in a rotor Hamiltonian; we could not obtain the text, and the public record we found shows no ordering proved there. The Laguerre inequality is classical [PS, CV90, Car09], the Gegenbauer facts are in [Sz, DLMF], the stochastic orders, and the sign-change (cut) criterion for the convex order, in [SS07, MS02, KN63], and the shape-invariant structure behind Lemma A in [CKS95] (the partner identity behind Lemma A is already contained there, and Lemma A is not claimed as new). To our knowledge, in the sources we could consult, the convex order between consecutive blocks, its closed form and the first-order theorem do not appear earlier. We could not consult the full texts of Novaro and Wolf (1971), Kitagawara and Barut (1983, 1984), Ostrovsky (1981, 2001, 2003), Allen and Knight (2002) or Wong (1979); they may contain related statements. We also did not read the full text of the Russian original of [DO72], nor Boyd [Boy13] beyond the digits recorded from it (Section 6).
+Credit. The closest rigorous results we know are those of Baumgartner, Grosse and Martin [BGM84, BGM85] and Baumgartner [Bau86]: for $-\Delta+V$ a sign condition on $\Delta V$ orders the energy levels with equal Coulomb principal number by $l$, non-perturbatively, and [Bau86] gives a perturbative bound for small coupling (as described in [GRMRS]; we did not read [Bau86], and we read only the abstracts of [BGM84, BGM85]). Their order is a different one, inside a hydrogen multiplet, not the order inside an $n+l$ group. Theorem 3 is a statement of the same kind for a different degeneracy: zero-energy coupling constants in the Demkov-Ostrovsky group $n+l=N$, when the Kelvin-even weakening $h$ is increasing and convex in $|\cos\theta|$. [BGM85] treats more general degeneracies ($l+\alpha$) and the level order in atomic physics, and may contain related statements. Belokolos [Bel17, Remark 1] states that the second part of the rule follows from the oscillation theorem, without an argument. Liverts and Nevo Dinur [LND12] study $-\beta e^{-r}r^{\gamma}$ near its critical couplings and find that the order by $l$ of bound-state energies with the same principal number $N$ depends on $\gamma$ (abstract only); this is related work on level order, and it does not treat the Thomas-Fermi field or the $n+l$ grouping. Goudsmit and Richards [GR] argue the second part of the rule by a gradual transition between the Thomas-Fermi limit and the hydrogenic limit; that is the qualitative form of our statement, without perturbation theory or a theorem. Negadi and Kibler [NK92] (a $q$-deformation) reproduce the order with a fitted parameter and prove no ordering. Novaro and Wolf [NW71] are described in the citing literature as using an $l(l+1)$ term in a rotor Hamiltonian; we could not obtain the text, and the public record we found shows no ordering proved there. The Laguerre inequality is classical [PS, CV90, Car09], the Gegenbauer facts are in [Sz, DLMF], the stochastic orders, and the sign-change (cut) criterion for the convex order, in [SS07, MS02, KN63], and the shape-invariant structure behind Lemma A in [CKS95] (the partner identity behind Lemma A is already contained there, and Lemma A is not claimed as new). The convex order between consecutive blocks, its closed form, and the first-order theorem are proved below. We have not reviewed the full texts of Novaro and Wolf [NW71], Kitagawara and Barut (1983, 1984), Ostrovsky (1981, 2001, 2003), Allen and Knight (2002), Wong (1979), the Russian original of [DO72], or Boyd [Boy13] beyond the slope digits recorded in Section 6, and therefore do not exclude related statements in those sources.
 
 # Setup {#sec.setup}
 
@@ -73,7 +76,13 @@ A state is phase-free (invariant under the circle) exactly for $j=2l$ ([Per26a],
 | $\epsilon$ | size of the perturbation | a local cutoff in one proof |
 | $c$ | $\cos\theta$; $c_0$ a threshold coupling | $c_\pm$, $c_0$, $c_1$ are constants |
 
-*Table 1. Symbols of this paper that clash with a symbol of [Per26a].*
+: Symbols of this paper that clash with a symbol of [Per26a].
+
+```{=latex}
+\newpage
+```
+
+With these symbol conventions fixed, the angular distributions of the phase-free blocks follow directly from the exact polynomials of (1). For group $N=5$ (Figure 1), increasing $l$ shifts probability mass away from the poles toward the equator.
 
 ![The densities $2p_{2l}(|c|)$ of $|c|$ on $[0,1]$ in the phase-free blocks $l=0,1,2$ of the group $N=5$, from the exact polynomials. The block with small $l$ puts its weight close to the poles ($|c|$ near 1), the block with large $l$ near the equator ($|c|=0$): a larger $l$ moves the weight towards the equator.](figures/fig1_densities.png)
 
@@ -181,6 +190,8 @@ Theorem 2 is the convex-order statement of the paper. The physics enters through
 5. **Assembly.** (4) and Lemma C give $D_j>0$ on $(-1,1)$; (2) and (3) give $H_l=D_{2l}+D_{2l+1}>0$ on $[0,1)$. For $j=2l+1\le k-1$ both $D_{2l}$ and $D_{2l+1}$ have $k-j\ge1$.
 6. **Strictness for increasing convex $h$** (A.3), by Tonelli.
 
+Figure 3 plots the normalized Laguerre quantity $Q_j/Q_j(0)$ of Steps 4 and 5 across $0\le|c|\le1$ for three representative blocks, illustrating its strict positivity even at the zeros of $C_j$.
+
 ![The function $Q_j=C_j'^2-\frac{j+1}{j+2}\,C_jC_j''$ of (4), divided by its value $Q_j(0)$, on $0\le|c|\le1$ for three blocks $(k,j)=(4,1),(7,2),(10,4)$. It stays strictly positive (log scale), also at the zeros of $C_j$ (circles near the lower edge, one row per block in its colour). Exact positivity for every $N\le30$ is checked by `tiebreak_proof_check.py`.](figures/fig3_Q_positive.png)
 
 <!-- audio-description
@@ -190,6 +201,8 @@ Figure 3 plots Q of j divided by its value at 0, on a logarithmic vertical axis,
 With the convex order in hand, the tie-break follows in one step.
 
 # The first-order tie-break {#sec.tie-break}
+
+We now apply the convex order of Theorem 2 to a radial perturbation of the Tietz weight. Under first-order perturbation theory, the coupling shift of each phase-free block is proportional to the expectation of the Kelvin-even weakening under its angular law, yielding the tie-break stated next.
 
 ```{=latex}
 \renewcommand{\thetheorem}{3}
@@ -314,17 +327,13 @@ Applied to the Thomas-Fermi field at its first threshold coupling ($c_0=1.059264
 Figure 6 plots the ratio of the Thomas-Fermi scalar curvature to the round-sphere scalar curvature against c from minus 1 to 1. The region c below 0, the far side, is shaded pink, and the region c above 0, the nucleus side, is shaded blue. A horizontal reference line sits at 1. The curve rises from 0 at c equal to minus 1 to about 0.9 at minus 0.75 and about 1.01 near minus 0.45, is about 0.975 at 0, has a minimum of about 0.95 near 0.6, and ends at about 0.99 at 1. On the nucleus side the ratio stays within 5.3 percent of 1; on the far side it falls to 0.64 at c equal to minus 0.9 and 0.11 at c equal to minus 0.99.
 -->
 
-# Discussion {#sec.discussion}
+# Concluding remarks {#sec.discussion}
 
-**What is proved, and its limits.** The results are stated in the Abstract and proved in Sections 3 to 6. Theorem 3 is the mechanism: any field near the Tietz field with a Kelvin-even weakening that is increasing and convex in $|\cos\theta|$ puts lower $n$ first. It is first order: its window $\epsilon_N$ depends on $N$, no lower bound for it is proved, and no uniformity in $N$ is claimed. Corollary 4 is certified for $N\le17$; for $18\le N\le30$ the estimates are positive but not certified. Monotonicity of $h_{\rm TF}$ is a numerical observation, and $h_{\rm TF}$ is not convex near the poles, so Theorem 3 does not apply to the Thomas-Fermi field as it stands (Section 6). The reach of first order to the Thomas-Fermi field itself rests on Proposition 5, a grid check in double precision for $N\le12$: it is not certified, and between grid points it is a numerical statement. At the Thomas-Fermi end only the order inside a group is claimed, not the order between groups (see Proposition 5), and real atoms stay in the groups $N\le8$.
+**Scope of the proved results.** The portable analytic result of the paper is the exact Gegenbauer convex order established in Theorems 1 and 2, which extends to general Gegenbauer weights with $\lambda>\tfrac12$. Theorem 3 turns this order into a first-order tie-break: any radial perturbation near the Tietz field whose Kelvin-even weakening is increasing and convex in $|\cos\theta|$ places lower $n$ first on an $N$-dependent window $\epsilon_N$, for which no lower bound or uniformity in $N$ is proved. Corollary 4 provides a finite-$N$ interval certificate of the first-order Thomas-Fermi slopes for $N\le17$ at one fitted Tietz scale, bypassing the failure of convexity of $h_{\rm TF}$ near the poles (for $18\le N\le30$ midpoint estimates remain positive without certification, and monotonicity of $h_{\rm TF}$ is observed numerically rather than certified). The non-perturbative continuation to the Thomas-Fermi field itself rests on Proposition 5, a double-precision shooting check on 68 grid values for $N\le12$; at the Thomas-Fermi end only the in-group order is addressed, as groups 11 and 12 already overlap.
 
-**Dependence on the Tietz scale.** Corollary 4 is a statement for the one fitted Tietz scale $a=0.536795$ of Section 6, but that scale is not delicate. A scan over $a$ (`a_scan.py`, $N\le8$ only, whereas Corollary 4 at the fitted $a$ covers $N\le17$) shows that for every consecutive pair with $N\le8$ the difference $S_{(N,l)}$ is positive at every tested $a$ in $[0.40,0.65]$: the grid values are $0.40$, $0.45$, $0.50$, $0.536257$ (that is $(\pi/8)^{2/3}$), $0.536795$, $0.60$, $0.65$ (step about $0.05$), with a rigorous interval certificate at $a=0.40$, $a=0.65$ and the fitted $a$, and estimates at the other grid values. Nothing is checked between grid points. By estimate the sign also holds on $0.281<a<0.686$, whose edges are bisection estimates (the lower edge, 0.280953, lies between 0.25, which fails, and 0.30, which passes, after 20 steps; the commands and logs are in Section 8); at $a=0.70$ the pair $(7,2)$ fails. The amplitude $A_{\rm T}$ never enters a sign, and the path at $\epsilon=1$ is the Thomas-Fermi field for every $a$.
+**Dependence on the Tietz scale.** Corollary 4 is certified at the fitted scale $a=0.536795$ of Section 6, and a scan over $a$ (`a_scan.py`, $N\le8$) shows that $S_{(N,l)}>0$ for every consecutive pair with $N\le8$ at the tested grid values $a\in\{0.40, 0.45, 0.50, 0.536257, 0.536795, 0.60, 0.65\}$, with interval certificates at $a=0.40$, $0.536795$, and $0.65$ and midpoint estimates at the intermediate points. By bisection estimate, positivity holds across $0.281<a<0.686$ (the lower edge $0.280953$ lies between $0.25$ and $0.30$ after 20 steps), while at $a=0.70$ the pair $(7,2)$ fails. The amplitude $A_{\rm T}$ does not affect any sign, and the endpoint $\epsilon=1$ is the Thomas-Fermi field for every $a$.
 
-**What would close these.** (i) A lower bound for $\epsilon_N$ from the second-order remainder of Theorem 3, which would turn the window into a number. (ii) A validated shooting enclosure along the path, which would turn Proposition 5 into a theorem for the $N$ it covers. (iii) For $N\ge18$, a tighter enclosure of the densities (a Taylor expansion at each piece midpoint instead of the Horner form) or an asymptotic argument in $N$; neither was run. (iv) A tighter enclosure of $h_{\rm TF}'$, which would certify monotonicity.
-
-**Relation to earlier work.** For the hydrogen degeneracy the analogous order is the Baumgartner-Grosse-Martin theorem [BGM84, BGM85]; we know of no version of it for the zero-energy coupling problem. Goudsmit and Richards [GR] interpolate between the Thomas-Fermi limit and the hydrogenic limit. Our base point is the Tietz field, which is exactly solvable and has the degenerate groups, and the interpolation is replaced by a first-order perturbation with a proof; the path from the Tietz field to the Thomas-Fermi field in Proposition 5 is the numerical counterpart of their interpolation. Bjerg, Fournais, Hearnshaw and Solovej [BFHS25] show that in the large-$Z$ many-electron limit the angular momentum distribution follows the Thomas-Fermi one and deviates from Madelung's rule; our statements concern a one-electron model field at low $N$ and say nothing about that limit.
-
-**Open questions.** Second order in $\epsilon$; real self-consistent fields in place of the Thomas-Fermi field; the known exceptions to the rule; and a proof for all $N$ of Corollary 4 or of the order along the path.
+**Relation to earlier work.** For the hydrogenic degeneracy, the Baumgartner-Grosse-Martin theorem [BGM84, BGM85] establishes level ordering by $l$ non-perturbatively under a sign condition on $\Delta V$; Theorem 3 is an analogous first-order statement for the zero-energy $n+l$ degeneracy. Goudsmit and Richards [GR] argued qualitatively for interpolation between the Thomas-Fermi and hydrogenic limits; here the exactly solvable Tietz field provides the base point, Theorem 3 supplies the first-order proof near it, and Proposition 5 provides the numerical path check to the Thomas-Fermi endpoint. Bjerg, Fournais, Hearnshaw and Solovej [BFHS25] analyse the large-$Z$ many-electron limit and its deviation from Madelung's rule, whereas the present results address the one-electron zero-energy model at finite $N$.
 
 # Code and data availability {#sec.repro}
 
@@ -343,7 +352,9 @@ The code and data are archived at https://github.com/mik-tf/madelung-tie-break (
 | `a_scan.py` | the dependence on the Tietz scale $a$ (Section 7): estimates on the grid, bisection of the edges, and with `--certify` the interval certificates at $a=0.40$ and $a=0.65$. `nice -n 19 env OMP_NUM_THREADS=1 python3 a_scan.py --certify 0.4 0.65` (log shipped: `code/a_scan.log`; the two certificates take about 45 s and 50 s; that log has no verdict line, and its grid line reads FAIL by design because $a=0.70$ is on the grid and fails); the lower edge: `nice -n 19 env OMP_NUM_THREADS=1 python3 a_scan.py --lower` (log shipped: `code/a_scan_lower.log`) |
 | `make_figures.py` | all figures, and the automated layout check: no text box overlaps another text box, an arrow, a marker, a line or the figure edge |
 
-Figures and their data:
+: Verification scripts and archived logs in the companion repository.
+
+The six figures in the paper are produced by `make_figures.py` from the exact polynomial routines and numerical logs summarised in the next table.
 
 | Figure | Data from |
 |---|---|
@@ -353,6 +364,8 @@ Figures and their data:
 | 4, $h_{\rm TF}$ and the right panel | `tf_certificate.py`, `tf_accurate.py` |
 | 5, $Z_{(N,l)}(\epsilon)/Z_N$ | `tf_path_check.py` (via `w3_cache.py`) |
 | 6, curvature ratio | computed in `make_figures.py` from the zero-energy state of the Thomas-Fermi weight, with `tf_accurate.py` and the threshold coupling $c_0$ of `tf_path_check.py` |
+
+: Data sources for Figures 1 through 6.
 
 Point counts, error sizes and run times are in Appendix A.7.
 
@@ -404,7 +417,7 @@ References marked $^\ast$: full text not consulted.
 
 [GR] S. A. Goudsmit and P. I. Richards, "The order of electron shells in ionized atoms", Proc. Natl. Acad. Sci. USA 51, 664-671 (1964); Brookhaven report BNL-7786. https://doi.org/10.1073/pnas.51.4.664 (open copy: https://www.osti.gov/servlets/purl/4007960).
 
-[GRMRS] A. K. Grant, J. L. Rosner, A. Martin, J.-M. Richard and J. Stubbe, "Spacings of quarkonium levels with the same principal quantum number", Phys. Rev. D 53, 2742-2751 (1996), arXiv:hep-ph/9506315.
+[GRMRS] A. K. Grant, J. L. Rosner, A. Martin, Jean-Marc Richard and J. Stubbe, "Spacings of quarkonium levels with the same principal quantum number", Phys. Rev. D 53, 2742-2751 (1996), arXiv:hep-ph/9506315.
 
 [Kat76] T. Kato, *Perturbation Theory for Linear Operators*, 2nd ed., Springer (1976).
 
@@ -555,10 +568,16 @@ the integral by the midpoint rule on the pieces with remainder $(\mathrm{len}^3/
 | bound | 0.1051 | 0.1015 | 0.04924 | 0.05693 | 0.02861 | 0.03537 | 0.01897 | 0.02415 |
 | width | $1\cdot10^{-6}$ | 0 | $6\cdot10^{-7}$ | $7\cdot10^{-7}$ | $8\cdot10^{-7}$ | $1\cdot10^{-6}$ | $1.2\cdot10^{-6}$ | $1.5\cdot10^{-6}$ |
 
+: Smallest certified lower bounds of $S_{(N,l)}$ and widest quadrature intervals for $N=3$ to $10$.
+
+Above $N=10$ the enclosure widths grow rapidly with $N$, yet every certified lower bound remains strictly positive through $N=17$.
+
 | $N$ | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
 |---|---|---|---|---|---|---|---|
 | bound | 0.01369 | 0.01764 | 0.01046 | 0.01354 | 0.008334 | 0.01079 | 0.00685 |
 | width | $2.3\cdot10^{-6}$ | $6\cdot10^{-6}$ | $2.4\cdot10^{-5}$ | $1.2\cdot10^{-4}$ | $5.9\cdot10^{-4}$ | $3.1\cdot10^{-3}$ | $1.6\cdot10^{-2}$ |
+
+: Smallest certified lower bounds of $S_{(N,l)}$ and widest quadrature intervals for $N=11$ to $17$.
 
 Every lower bound is positive for $N\le17$; the smallest is $0.00685$ at $N=17$, $l=7$, and the smallest certified fraction of the midpoint estimate is $0.57$ ($N=17$, $l=0$). For $N=18$ to $30$ the certificate fails: $123$ of the $210$ pairs with $N\le30$ have a non-positive lower bound, although all midpoint estimates are positive. The cause is enclosure width: the intervals grow about five-fold per $N$, because the Horner enclosure of the exact degree $2N$ densities over a piece suffers from alternating-coefficient dependency. A cure, not run, is to expand $p_{2l}-p_{2l+2}$ in a Taylor series of order about 20 at each piece midpoint; projected at about 70 minutes for $N=17$ to $30$.
 
@@ -585,6 +604,8 @@ Defect bound: the concave set lies inside $|c|>1-u_0$, where Corollary 4 uses on
 *Curvature.* `h2_scalar_check.py` prints PASS after six symbolic steps. The curvature ratio of Section 6 uses the accurate Thomas-Fermi function and the angle $c=(R-r)/(R+r)$.
 
 # Version history {#sec.vh .unnumbered}
+
+**Version 1.3 (20 December 2026).** Editorial, bibliographic, and structural revisions. Added the canonical Page-1 author and ORCID line, clarified the portable $\lambda>\tfrac12$ Gegenbauer scope, unquantified first-order window $\epsilon_N$, and Lean 4 scope in the abstract, replaced prior-art hedging with neutral attribution, added Pandoc captions to all five tables, inserted bridging prose between Table 1 and Figure 1, between the proof sketch and Figure 3, and between the two Appendix A.5 tables, standardised the author name for Jean-Marc Richard in [GRMRS], and unified the closing section as Concluding remarks without roadmap telegraphing. No theorem, constant, or certificate changes.
 
 **Version 1.2.0 (12 December 2026).** A machine-checked Lean 4 development of the exact algebra behind Lemmas B and C and Theorems 1 and 2 is added in `lean/` and described in the new section Machine-checked Lean 4 verification. No theorem, constant or threshold changes. The front matter now follows the order Abstract, Keywords, Version line; operator names are typeset uniformly, the logs of Corollary 4 and Proposition 5 were regenerated with the shipped scripts (same values; run times now go to standard error) and the log of the run to $N\le17$ is now shipped, three connecting sentences are added around Figures 2, 3 and 5, and the method of Proposition 5 now starts its own paragraph and writes out the substitution $\chi=\rho^{1/2}y(\sigma)$ behind it; the reference list adds the $^\ast$ mark (full text not consulted) where it applies. The abstract gains one sentence on the Lean check, Corollary 4 and the other results are set as numbered statements with cross-references (same text), and the Lean section is placed after Code and data availability. The run times in Appendix A.7 are replaced by those of the regenerated runs (the run to $N\le30$ took 4077 s instead of 808 s, the path check 3565 s instead of 4884 s, and the run to $N\le17$, 903 s, is added), and the run time quoted in the proof of Corollary 4 now points to Appendix A.7. Symbols that clashed with [Per26a] are renamed (the mean distances are now $M_j$), references are cited by key throughout, and Figures 2 and 3 are restyled (translucent fills, one marker row per block).
 
